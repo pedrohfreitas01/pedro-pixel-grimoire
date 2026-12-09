@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Prototype architecture
+- Keep the simulated RPG state, pure action reducer, and visual components in the index route; this preserves the requested single-file React MVP and lets tests verify the same rules as the UI.
+- Keep prototype data in React memory, without device connections or persistence; telemetry is explicitly simulated.
+- Define RPG visual roles and pixel-art palette in global CSS, and expose interaction styles through Button variants; this keeps the parchment theme consistent.
