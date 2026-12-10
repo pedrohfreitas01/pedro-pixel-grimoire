@@ -1355,3 +1355,631 @@ h1 {
     transition: none !important;
   }
 }
+
+/* Shared mode navigation and pocket console: all colors inherit the existing RPG palette. */
+.mode-navigation {
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in oklch, var(--secondary) 35%, var(--background));
+}
+.mode-navigation > div {
+  max-width: 1240px;
+  margin: auto;
+  display: flex;
+  gap: 8px;
+}
+.mode-button {
+  height: 49px;
+  border-radius: 0;
+  background: transparent;
+  border-bottom: 3px solid transparent;
+  color: var(--muted-foreground);
+  font-family: var(--font-pixel);
+  font-size: 20px;
+  font-weight: 400;
+  padding: 0 20px;
+  text-decoration: none;
+}
+.mode-button:hover {
+  color: var(--foreground);
+  background: var(--secondary);
+}
+.mode-button[data-status="active"] {
+  color: var(--wood);
+  border-bottom-color: var(--gold-muted);
+  background: color-mix(in oklch, var(--gold) 12%, var(--background));
+}
+.mode-button svg {
+  width: 18px;
+  height: 18px;
+}
+.pocket-page {
+  max-width: 540px;
+  margin: 0 auto;
+  padding: 25px 20px 22px;
+}
+.pocket-heading {
+  text-align: center;
+  margin-bottom: 18px;
+}
+.pocket-heading .eyebrow {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 15px;
+}
+.pocket-heading h1 {
+  font-family: var(--font-pixel);
+  font-size: 36px;
+  font-weight: 400;
+}
+.pocket-console {
+  --mood: var(--gold-muted);
+  position: relative;
+  padding: 14px 21px 12px;
+  border: 4px double var(--gold);
+  outline: 3px solid var(--wood-deep);
+  outline-offset: 2px;
+  border-radius: 8px;
+  color: var(--primary-foreground);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 4px, var(--wood-deep) 5px 6px), var(--wood);
+  box-shadow:
+    0 7px 0 var(--wood-deep),
+    0 15px 24px color-mix(in oklch, var(--wood) 20%, transparent);
+}
+.mood-optimized {
+  --mood: var(--emerald);
+}
+.mood-debuff {
+  --mood: var(--destructive);
+}
+.console-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  color: var(--gold);
+  font-family: var(--font-pixel);
+  font-size: 15px;
+}
+.console-top b {
+  margin: 0 5px;
+  font-weight: 400;
+}
+.console-power {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+.console-power i {
+  width: 5px;
+  height: 5px;
+  background: var(--emerald);
+}
+.console-screen {
+  background: var(--background);
+  border: 3px solid var(--wood-deep);
+  outline: 1px solid var(--gold-muted);
+  outline-offset: 2px;
+  color: var(--foreground);
+}
+.pocket-status {
+  min-height: 35px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--card);
+  color: var(--mood);
+  font-family: var(--font-pixel);
+  font-size: 16px;
+}
+.plumbob {
+  width: 12px;
+  height: 20px;
+  color: var(--mood);
+}
+.crystal-light {
+  fill: var(--paper-highlight);
+  opacity: 0.4;
+}
+.crystal-shadow {
+  fill: var(--wood-deep);
+  opacity: 0.23;
+}
+.pocket-day {
+  margin-left: auto;
+  color: var(--muted-foreground);
+  font-size: 13px;
+}
+.room-viewport {
+  position: relative;
+  overflow: hidden;
+  background: var(--background);
+}
+.pixel-room {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 320 / 230;
+}
+.room-art {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+}
+.room-shadow {
+  fill: var(--wood-light);
+  opacity: 0.15;
+}
+.room-wall-left {
+  fill: var(--secondary);
+}
+.room-wall-right {
+  fill: var(--accent);
+}
+.room-wall-trim {
+  fill: var(--gold-muted);
+}
+.room-floor {
+  fill: var(--avatar-hair-light);
+}
+.room-floor-lines {
+  stroke: var(--wood-light);
+  stroke-width: 1;
+  opacity: 0.65;
+}
+.room-edge {
+  fill: var(--wood);
+}
+.room-window-frame {
+  fill: var(--wood-light);
+}
+.room-sky {
+  fill: var(--avatar-lens);
+}
+.room-cloud {
+  fill: var(--paper-highlight);
+}
+.room-hills {
+  fill: var(--avatar-coat-light);
+}
+.room-window-sill {
+  fill: var(--gold-muted);
+}
+.room-sunlight {
+  fill: var(--gold);
+  opacity: 0.22;
+}
+.room-shelf,
+.room-bed-frame,
+.room-desk {
+  fill: var(--wood-light);
+}
+.room-book-red {
+  fill: var(--strength);
+}
+.room-book-green,
+.room-plant {
+  fill: var(--emerald);
+}
+.room-book-gold {
+  fill: var(--gold);
+}
+.room-pot {
+  fill: var(--avatar-hair);
+}
+.room-bed-shadow {
+  fill: var(--wood-deep);
+  opacity: 0.2;
+}
+.room-bed-sheet,
+.room-pillow,
+.room-book-pages {
+  fill: var(--paper-highlight);
+}
+.room-blanket {
+  fill: var(--avatar-coat);
+}
+.room-blanket-light {
+  fill: var(--avatar-coat-light);
+}
+.room-rug-border {
+  fill: var(--gold);
+}
+.room-rug {
+  fill: var(--strength);
+}
+.room-rug-pattern {
+  fill: var(--avatar-skin-shadow);
+}
+.room-weight {
+  fill: var(--wood-deep);
+}
+.room-weight-light {
+  fill: var(--avatar-metal);
+}
+.room-desk-top {
+  fill: var(--gold-muted);
+}
+.room-flask {
+  fill: var(--hydration);
+}
+.room-flask-light {
+  fill: var(--avatar-lens);
+}
+.hero-aura {
+  fill: var(--emerald);
+  opacity: 0.3;
+  animation: hero-aura 1.8s steps(3) infinite;
+}
+.hero-spark {
+  fill: var(--gold);
+  animation: shimmer 1s steps(2) infinite;
+}
+.room-character {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: pocket-idle 3s steps(2) infinite;
+}
+.room-character.react-cardio {
+  animation: pocket-jump 0.45s steps(3) 3;
+}
+.room-character.react-strength {
+  animation: pocket-lift 0.6s steps(3) 2;
+}
+.room-character.react-water {
+  animation: pocket-drink 0.6s steps(3) 2;
+}
+.room-character.react-sleep {
+  animation: pocket-rest 1.3s ease-out;
+}
+.jump-rope {
+  stroke: var(--gold);
+  stroke-width: 3;
+}
+.thought-bubble {
+  position: absolute;
+  left: 59%;
+  top: 26%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 32px;
+  background: var(--paper-highlight);
+  border: 2px solid var(--wood-light);
+  color: var(--hydration);
+  box-shadow: 3px 3px 0 var(--border);
+  animation: pocket-idle 2s steps(2) infinite;
+}
+.thought-bubble::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--paper-highlight);
+  border-bottom: 2px solid var(--wood-light);
+  border-left: 2px solid var(--wood-light);
+  position: absolute;
+  bottom: -7px;
+  left: 5px;
+}
+.thought-bubble .pixel-icon {
+  width: 19px;
+  height: 19px;
+}
+.sleep-bubbles {
+  position: absolute;
+  top: 31%;
+  left: 31%;
+  color: var(--recovery);
+  font-family: var(--font-pixel);
+  font-size: 24px;
+  animation: sleep-rise 2s steps(4) infinite;
+}
+.sleep-bubbles > span {
+  position: relative;
+  top: -12px;
+  font-size: 30px;
+}
+.sleep-bubbles > small {
+  position: relative;
+  top: -24px;
+  font-size: 18px;
+}
+.hero-crystal {
+  position: absolute;
+  top: 22%;
+  left: calc(50% - 10px);
+  width: 20px;
+  height: 32px;
+  animation: crystal-turn 2.5s linear infinite;
+}
+.floating-xp {
+  position: absolute;
+  top: 34%;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  color: var(--tone);
+  font-family: var(--font-pixel);
+  font-size: 32px;
+  text-shadow:
+    2px 2px 0 var(--paper-highlight),
+    -2px -2px 0 var(--paper-highlight);
+  pointer-events: none;
+  animation: xp-rise 1.5s ease-out forwards;
+}
+.pocket-character {
+  min-height: 39px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  padding: 6px 12px;
+  background: var(--card);
+}
+.pocket-character strong {
+  font-family: var(--font-pixel);
+  font-size: 23px;
+  font-weight: 400;
+}
+.pocket-character > span {
+  font-size: 14px;
+  font-style: italic;
+  color: var(--muted-foreground);
+}
+.pocket-character b {
+  margin-left: auto;
+  font-family: var(--font-pixel);
+  font-weight: 400;
+  color: var(--emerald);
+  font-size: 19px;
+}
+.pocket-needs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 18px;
+  margin: 18px 0;
+}
+.pocket-need > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-pixel);
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+.pocket-need .pixel-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--tone);
+}
+.pocket-need b {
+  margin-left: auto;
+  font-size: 16px;
+  color: var(--primary-foreground);
+  font-weight: 400;
+}
+.need-track {
+  height: 10px;
+  padding: 1px;
+  background: var(--wood-deep);
+  border: 1px solid var(--gold-muted);
+}
+.need-track svg {
+  height: 100%;
+  width: 100%;
+  display: block;
+}
+.need-track rect {
+  fill: var(--tone);
+}
+.care-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding: 14px 0 12px;
+  border-top: 1px solid var(--wood-light);
+}
+.care-button {
+  height: 71px;
+  padding: 8px 3px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--foreground);
+  background: var(--background);
+  border: 3px double var(--gold-muted);
+  border-radius: 4px;
+  box-shadow: 0 4px 0 var(--wood-deep);
+  font-family: var(--font-pixel);
+  font-size: 17px;
+  font-weight: 400;
+  transition:
+    transform 0.12s,
+    background 0.12s;
+}
+.care-button > .pixel-icon {
+  width: 23px;
+  height: 23px;
+  color: var(--tone);
+}
+.care-button:hover {
+  background: var(--paper-highlight);
+  transform: translateY(-2px);
+}
+.care-button:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--wood-deep);
+}
+.console-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 4px;
+  color: var(--gold-muted);
+  font-family: var(--font-pixel);
+  font-size: 12px;
+}
+.speaker-slots {
+  display: flex;
+  gap: 4px;
+  transform: skewY(-12deg);
+}
+.speaker-slots i {
+  width: 3px;
+  height: 14px;
+  background: var(--wood-deep);
+  border-right: 1px solid var(--wood-light);
+}
+.pocket-feedback {
+  min-height: 25px;
+  margin-top: 20px;
+  text-align: center;
+  font-size: 16px;
+  color: var(--muted-foreground);
+}
+@keyframes pocket-idle {
+  50% {
+    transform: translateY(-1px);
+  }
+}
+@keyframes pocket-jump {
+  50% {
+    transform: translateY(-12px);
+  }
+}
+@keyframes pocket-lift {
+  50% {
+    transform: translateY(-3px) scaleY(1.03);
+  }
+}
+@keyframes pocket-drink {
+  50% {
+    transform: rotate(-5deg);
+  }
+}
+@keyframes pocket-rest {
+  30% {
+    transform: translateY(4px) scaleY(0.92);
+  }
+  70% {
+    transform: translateY(-3px);
+  }
+}
+@keyframes sleep-rise {
+  50% {
+    transform: translateY(-8px);
+    opacity: 0.5;
+  }
+}
+@keyframes xp-rise {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+}
+@keyframes crystal-turn {
+  50% {
+    transform: scaleX(0.4) translateY(-3px);
+  }
+}
+@keyframes hero-aura {
+  50% {
+    opacity: 0.15;
+  }
+}
+@media (max-width: 1320px) {
+  .mode-navigation > div {
+    margin: 0 32px;
+  }
+}
+@media (max-width: 760px) {
+  .mode-navigation > div {
+    margin: 0 10px;
+    gap: 0;
+  }
+  .mode-button {
+    flex: 1;
+    font-size: 18px;
+    height: 43px;
+    padding: 0 10px;
+  }
+  .pocket-page {
+    padding: 20px 16px;
+  }
+  .pocket-heading {
+    margin-bottom: 16px;
+  }
+  .pocket-heading h1 {
+    font-size: 31px;
+  }
+  .pocket-console {
+    padding: 12px 15px 10px;
+  }
+  .pocket-status {
+    padding: 5px 8px;
+    font-size: 15px;
+  }
+  .pocket-needs {
+    gap: 11px 13px;
+    margin: 15px 0;
+  }
+  .pocket-need > div:first-child {
+    font-size: 17px;
+  }
+  .pocket-need b {
+    font-size: 14px;
+  }
+  .care-actions {
+    gap: 7px;
+  }
+  .care-button {
+    font-size: 15px;
+    height: 65px;
+  }
+  .pocket-character > span {
+    font-size: 13px;
+  }
+  .pocket-feedback {
+    font-size: 15px;
+  }
+  .console-top {
+    font-size: 13px;
+  }
+}
+@media (max-width: 360px) {
+  .mode-button {
+    font-size: 16px;
+    padding: 0 7px;
+  }
+  .mode-button svg {
+    width: 15px;
+  }
+  .pocket-console {
+    padding: 12px 11px 10px;
+  }
+  .pocket-character {
+    gap: 5px;
+    padding: 6px 8px;
+  }
+  .pocket-character > span {
+    font-size: 12px;
+  }
+  .pocket-status {
+    font-size: 14px;
+  }
+  .pocket-need > div:first-child {
+    font-size: 16px;
+    gap: 3px;
+  }
+  .care-button {
+    font-size: 14px;
+  }
+}

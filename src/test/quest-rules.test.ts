@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { applyAction, getStatus, initialState } from "@/routes/index";
+import { applyAction, getStatus, initialState } from "@/lib/quest-game";
 
 describe("Quest Log rules", () => {
   const neutral = { ...initialState, water: 2000, sleep: 7.5 };

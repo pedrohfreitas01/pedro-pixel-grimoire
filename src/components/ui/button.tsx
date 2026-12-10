@@ -9,6 +9,8 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
+        mode: "mode-button",
+        care: "care-button",
         rpg: "rpg-button",
         command: "command-button",
         danger: "danger-button",

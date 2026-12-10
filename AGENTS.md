@@ -30,6 +30,8 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Prototype architecture
-- Keep the simulated RPG state, pure action reducer, and visual components in the index route; this preserves the requested single-file React MVP and lets tests verify the same rules as the UI.
+- Keep RPG rules in a browser-safe pure module and session state in a root-mounted React provider; both content routes must use the same actions so navigation preserves attributes and logs.
+- Keep shared navigation and audio/reset controls in the root shell, with separate detail and Tamagotchi routes; this provides real URLs without duplicating state or page content.
+- Reuse the pixel avatar and icons in both views; draw the Tamagotchi room with inline SVG and semantic CSS tokens so media stays self-contained.
 - Keep prototype data in React memory, without device connections or persistence; telemetry is explicitly simulated.
 - Define RPG visual roles and pixel-art palette in global CSS, and expose interaction styles through Button variants; this keeps the parchment theme consistent.
