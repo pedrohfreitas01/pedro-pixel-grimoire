@@ -1,26 +1,31 @@
 -- Schema mínimo do MVP Quest Log // Life RPG (baseado em RULES.md)
 -- Cole e execute este script no SQL Editor do Supabase.
 
--- 1. Atributos persistentes e timers de decaimento do personagem
+-- 1. Atributos persistentes, timers de decaimento e data real de início da jornada
 create table if not exists public.character_stats (
   id text primary key default 'pedro',
-  stamina double precision not null default 40,
-  strength double precision not null default 25,
-  hydration double precision not null default 30,
-  recovery double precision not null default 20,
-  cardio_hours integer not null default 38,
-  strength_hours integer not null default 64,
-  total double precision not null default 115,
+  stamina double precision not null default 0,
+  strength double precision not null default 0,
+  hydration double precision not null default 0,
+  recovery double precision not null default 0,
+  cardio_hours integer not null default 48,
+  strength_hours integer not null default 72,
+  total double precision not null default 0,
   day integer not null default 1,
+  started_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+
+-- Garante a coluna started_at caso a tabela já exista de versões anteriores
+alter table public.character_stats
+  add column if not exists started_at timestamptz not null default now();
 
 -- 2. Resumo diário de hidratação (ml) e sono (horas)
 create table if not exists public.daily_summary (
   character_id text not null default 'pedro' references public.character_stats(id) on delete cascade,
   day integer not null,
-  water integer not null default 1500,
-  sleep double precision not null default 6.5,
+  water integer not null default 0,
+  sleep double precision not null default 0,
   updated_at timestamptz not null default now(),
   primary key (character_id, day)
 );
@@ -69,27 +74,15 @@ create policy "mvp_all_combat_logs"
   using (true)
   with check (true);
 
--- Seed inicial do Dia 01 (idempotente)
+-- Seed inicial zerado do Dia 01 (sem logs falsos, idempotente)
 insert into public.character_stats (
-  id, stamina, strength, hydration, recovery, cardio_hours, strength_hours, total, day
+  id, stamina, strength, hydration, recovery, cardio_hours, strength_hours, total, day, started_at
 ) values (
-  'pedro', 40, 25, 30, 20, 38, 64, 115, 1
+  'pedro', 0, 0, 0, 0, 48, 72, 0, 1, now()
 ) on conflict (id) do nothing;
 
 insert into public.daily_summary (
   character_id, day, water, sleep
 ) values (
-  'pedro', 1, 1500, 6.5
+  'pedro', 1, 0, 0
 ) on conflict (character_id, day) do nothing;
-
-insert into public.combat_logs (character_id, day, text, detail, xp, kind)
-select
-  'pedro',
-  1,
-  'Uma nova jornada começa.',
-  'Seu grimório está aberto. Cada pequeno cuidado conta.',
-  0,
-  'system'
-where not exists (
-  select 1 from public.combat_logs where character_id = 'pedro'
-);

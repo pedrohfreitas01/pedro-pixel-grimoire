@@ -316,11 +316,6 @@ function Index() {
               </Button>
             ))}
           </div>
-          <Button variant="danger" onClick={() => act("day")}>
-            <Hourglass />
-            <span>Simular +1 dia sem treinar / água</span>
-            <ChevronRight />
-          </Button>
           <div className="tavern-foot">
             <span>✦</span> Os treinos recebem o modificador do seu status ativo.
           </div>

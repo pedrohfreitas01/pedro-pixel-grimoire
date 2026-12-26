@@ -18,31 +18,38 @@ export type GameState = {
   strengthHours: number;
   total: number;
   day: number;
+  startedAt: string;
   logs: Log[];
 };
-export const initialState: GameState = {
-  stamina: 40,
-  strength: 25,
-  hydration: 30,
-  recovery: 20,
-  water: 1500,
-  sleep: 6.5,
-  cardioHours: 38,
-  strengthHours: 64,
-  total: 115,
-  day: 1,
-  logs: [
-    {
-      id: 0,
-      day: 1,
-      text: "Uma nova jornada começa.",
-      detail: "Seu grimório está aberto. Cada pequeno cuidado conta.",
-      xp: 0,
-      kind: "system",
-    },
-  ],
-};
+export function calculateJourneyDay(startedAt: string, now: Date = new Date()): number {
+  const start = new Date(startedAt);
+  if (Number.isNaN(start.getTime())) return 1;
+  const startMidnight = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+  const nowMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const diffDays = Math.floor((nowMidnight.getTime() - startMidnight.getTime()) / 86_400_000);
+  return Math.max(1, diffDays + 1);
+}
+export function createInitialState(startedAt: string = new Date().toISOString()): GameState {
+  return {
+    stamina: 0,
+    strength: 0,
+    hydration: 0,
+    recovery: 0,
+    water: 0,
+    sleep: 0,
+    cardioHours: 48,
+    strengthHours: 72,
+    total: 0,
+    day: 1,
+    startedAt,
+    logs: [],
+  };
+}
+export const initialState: GameState = createInitialState();
 export function getStatus(s: GameState) {
+  if (s.total === 0 && s.water === 0 && s.sleep === 0 && s.logs.length === 0) {
+    return "neutral";
+  }
   return s.sleep >= 7.5 && s.water >= 3000
     ? "buff"
     : s.sleep < 7.5 || s.water < 2000

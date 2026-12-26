@@ -7,11 +7,20 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { applyAction, initialState, type Action, type GameState } from "@/lib/quest-game";
+import {
+  applyAction,
+  calculateJourneyDay,
+  createInitialState,
+  initialState,
+  type Action,
+  type GameState,
+} from "@/lib/quest-game";
+import { playActionSound } from "@/lib/sounds";
 import { supabase } from "@/lib/supabase";
 
 const CHARACTER_ID = "pedro";
 const CACHE_KEY = "gamelifexp_state_cache";
+const SOUND_KEY = "gamelifexp_sound_enabled";
 
 const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
@@ -34,7 +43,13 @@ function readCachedState(): GameState | null {
     ) {
       return null;
     }
-    return parsed as GameState;
+    const startedAt =
+      typeof parsed.startedAt === "string" ? parsed.startedAt : new Date().toISOString();
+    return {
+      ...(parsed as GameState),
+      startedAt,
+      day: calculateJourneyDay(startedAt),
+    };
   } catch {
     return null;
   }
@@ -83,6 +98,7 @@ async function saveStateToSupabase(next: GameState, newLogs: GameState["logs"]) 
       strength_hours: next.strengthHours,
       total: next.total,
       day: next.day,
+      started_at: next.startedAt || now,
       updated_at: now,
     },
     { onConflict: "id" },
@@ -123,17 +139,17 @@ async function saveStateToSupabase(next: GameState, newLogs: GameState["logs"]) 
   }
 }
 
-async function resetStateInSupabase() {
+async function resetStateInSupabase(fresh: GameState) {
   if (!supabase) return;
   await supabase.from("combat_logs").delete().eq("character_id", CHARACTER_ID);
   await supabase.from("daily_summary").delete().eq("character_id", CHARACTER_ID);
-  await saveStateToSupabase(initialState, initialState.logs);
+  await saveStateToSupabase(fresh, []);
 }
 
 export function QuestProvider({ children }: { children: ReactNode }) {
   const [game, setGame] = useState<GameState>(initialState);
   const [ready, setReady] = useState<boolean>(() => !supabase);
-  const [sound, setSound] = useState(false);
+  const [sound, setSound] = useState(true);
   const gameRef = useRef<GameState>(game);
   gameRef.current = game;
 
@@ -144,6 +160,12 @@ export function QuestProvider({ children }: { children: ReactNode }) {
       gameRef.current = cached;
       setGame(cached);
       setReady(true);
+    }
+    try {
+      const savedSound = window.localStorage.getItem(SOUND_KEY);
+      if (savedSound === "false") setSound(false);
+    } catch {
+      /* localStorage pode estar indisponível */
     }
   }, []);
 
@@ -167,18 +189,25 @@ export function QuestProvider({ children }: { children: ReactNode }) {
         }
 
         if (!stats) {
-          await saveStateToSupabase(initialState, initialState.logs);
+          const fresh = createInitialState();
+          await saveStateToSupabase(fresh, []);
           if (!active) return;
-          writeCachedState(initialState);
+          gameRef.current = fresh;
+          setGame(fresh);
+          writeCachedState(fresh);
           return;
         }
+
+        const startedAt =
+          typeof stats.started_at === "string" ? stats.started_at : new Date().toISOString();
+        const currentDay = calculateJourneyDay(startedAt);
 
         const [{ data: daily }, { data: logs }] = await Promise.all([
           supabase
             .from("daily_summary")
             .select("*")
             .eq("character_id", CHARACTER_ID)
-            .eq("day", stats.day)
+            .eq("day", currentDay)
             .maybeSingle(),
           supabase
             .from("combat_logs")
@@ -198,7 +227,8 @@ export function QuestProvider({ children }: { children: ReactNode }) {
           cardioHours: Number(stats.cardio_hours),
           strengthHours: Number(stats.strength_hours),
           total: Number(stats.total),
-          day: Number(stats.day),
+          day: currentDay,
+          startedAt,
           water: daily ? Number(daily.water) : 0,
           sleep: daily ? Number(daily.sleep) : 0,
           logs:
@@ -211,7 +241,7 @@ export function QuestProvider({ children }: { children: ReactNode }) {
                   xp: Number(row.xp),
                   kind: row.kind as GameState["logs"][number]["kind"],
                 }))
-              : initialState.logs,
+              : [],
         };
 
         gameRef.current = hydrated;
@@ -230,8 +260,9 @@ export function QuestProvider({ children }: { children: ReactNode }) {
 
   function act(action: Action) {
     const prev = gameRef.current;
-    const next = applyAction(prev, action);
-    if (next !== prev) {
+    const syncedPrev = { ...prev, day: calculateJourneyDay(prev.startedAt) };
+    const next = applyAction(syncedPrev, action);
+    if (next !== syncedPrev) {
       gameRef.current = next;
       setGame(next);
       writeCachedState(next);
@@ -241,31 +272,27 @@ export function QuestProvider({ children }: { children: ReactNode }) {
     }
 
     if (!sound) return;
-    try {
-      const audio = new AudioContext();
-      const oscillator = audio.createOscillator();
-      const gain = audio.createGain();
-      oscillator.type = "square";
-      oscillator.frequency.setValueAtTime(action === "day" ? 180 : 660, audio.currentTime);
-      gain.gain.setValueAtTime(0.035, audio.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + 0.15);
-      oscillator.connect(gain);
-      gain.connect(audio.destination);
-      oscillator.start();
-      oscillator.stop(audio.currentTime + 0.15);
-      oscillator.onended = () => {
-        void audio.close();
-      };
-    } catch {
-      /* Audio is optional. */
-    }
+    playActionSound(action);
+  }
+
+  function toggleSound() {
+    setSound((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem(SOUND_KEY, String(next));
+      } catch {
+        /* localStorage pode estar indisponível */
+      }
+      return next;
+    });
   }
 
   function reset() {
     clearCachedState();
-    gameRef.current = initialState;
-    setGame(initialState);
-    void resetStateInSupabase();
+    const fresh = createInitialState();
+    gameRef.current = fresh;
+    setGame(fresh);
+    void resetStateInSupabase(fresh);
   }
 
   return (
@@ -274,7 +301,7 @@ export function QuestProvider({ children }: { children: ReactNode }) {
         game,
         act,
         sound,
-        toggleSound: () => setSound((s) => !s),
+        toggleSound,
         reset,
       }}
     >
