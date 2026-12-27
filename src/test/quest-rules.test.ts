@@ -32,8 +32,10 @@ describe("Quest Log rules", () => {
     expect(calculateJourneyDay(start, new Date("2026-12-26T12:00:00"))).toBe(7);
   });
 
-  it("awards 25 stamina XP for 15 minutes of rope", () => {
-    expect(applyAction(neutral, "cardio").stamina).toBe(25);
+  it("awards 25 stamina XP for 20 minutes of walking", () => {
+    const next = applyAction(neutral, "cardio");
+    expect(next.stamina).toBe(25);
+    expect(next.logs[0]?.text).toContain("20 min de caminhada");
   });
 
   it("awards 35 strength XP for 50 minutes of lifting", () => {

@@ -1,4 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ScrollText } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useQuest } from "@/components/quest/provider";
 import { PixelRoom, Plumbob } from "@/components/quest/room";
@@ -29,7 +30,7 @@ export const Route = createFileRoute("/tamagotchi")({
 });
 const careActions = [
   { action: "water", icon: "water", label: "+500ml", tone: "hydration" },
-  { action: "cardio", icon: "bolt", label: "Corda 15m", tone: "stamina" },
+  { action: "cardio", icon: "bolt", label: "Caminhada 20m", tone: "stamina" },
   { action: "strength", icon: "strength", label: "Treino", tone: "strength" },
   { action: "sleep", icon: "moon", label: "Dormi Bem", tone: "recovery" },
 ] as const;
@@ -175,7 +176,11 @@ function Tamagotchi() {
           ))}
         </div>
         <div className="console-bottom">
-          <span>✦ LIFE RPG ✦</span>
+          <Button variant="rpg" size="sm" asChild>
+            <Link to="/" aria-label="Abrir Ficha Detalhada">
+              <ScrollText /> Ficha Detalhada
+            </Link>
+          </Button>
           <span className="speaker-slots" aria-hidden="true">
             <i />
             <i />

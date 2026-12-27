@@ -67,7 +67,7 @@ export function applyAction(state: GameState, action: Action): GameState {
     xp = 25 * multiplier;
     s.stamina = Math.min(100, s.stamina + xp);
     s.cardioHours = 48;
-    text = "PEDRO completou 15 min de corda!";
+    text = "PEDRO completou 20 min de caminhada!";
     detail = "Estímulo cardiovascular • VO₂ máx em evolução.";
   }
   if (action === "strength") {

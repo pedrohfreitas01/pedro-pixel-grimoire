@@ -1,5 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { Capacitor } from "@capacitor/core";
+import { useEffect, useState } from "react";
 import {
   BookOpen,
   ScrollText,
@@ -10,6 +11,7 @@ import {
   FlaskConical,
   Swords,
   CalendarDays,
+  Gamepad2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useQuest } from "@/components/quest/provider";
@@ -56,9 +58,19 @@ const sciences = [
     "Adultos geralmente precisam de 7–9 horas de sono. O descanso contribui para recuperação, atenção e desempenho.",
   ],
 ];
+let didInitialNativeRedirect = false;
+
 function Index() {
   const { game, act } = useQuest();
+  const navigate = useNavigate();
   const [tab, setTab] = useState<"log" | "science">("log");
+
+  useEffect(() => {
+    if (!didInitialNativeRedirect && Capacitor.isNativePlatform()) {
+      didInitialNativeRedirect = true;
+      void navigate({ to: "/tamagotchi", replace: true });
+    }
+  }, [navigate]);
   const status = getStatus(game);
   const level = Math.floor(game.total / 300) + 1;
   const levelXp = game.total % 300;
@@ -69,7 +81,7 @@ function Index() {
       type: "bolt" as const,
       tone: "stamina",
       value: game.stamina,
-      level: "Corda · Caminhada · Futsal",
+      level: "Caminhada · Corda · Futsal",
       timer: `Decay em: ${game.cardioHours}h`,
       penalty: "−5 XP se zerar",
     },
@@ -122,6 +134,11 @@ function Index() {
           <span>
             DIA DA JORNADA<strong>{String(game.day).padStart(2, "0")}</strong>
           </span>
+          <Button variant="rpg" size="sm" asChild>
+            <Link to="/tamagotchi" aria-label="Voltar ao Modo Tamagotchi">
+              <Gamepad2 /> Tamagotchi
+            </Link>
+          </Button>
         </div>
       </div>
       <div className="sheet-layout">
@@ -263,8 +280,8 @@ function Index() {
                 action: "cardio" as const,
                 type: "bolt" as const,
                 origin: "WATCH 5",
-                title: "Pular Corda",
-                duration: "15 minutos",
+                title: "Caminhada",
+                duration: "20 minutos",
                 xp: "+25 XP",
                 tone: "stamina",
               },
